@@ -39,7 +39,7 @@ from orchestrator.schemas import (
     Rejected, Restriction, SpeakCommand, VoiceCommand, VoiceReply,
 )
 from orchestrator.voice import (
-    LISTEN_SECONDS, MIN_COMMAND_CONF, DialogueManager, command_problem, parse_command, question_text,
+    LISTEN_SECONDS, MIN_COMMAND_CONF, DialogueManager, command_problem, parse_command, personalize_ack, question_text,
 )
 
 log = logging.getLogger(__name__)
@@ -453,7 +453,7 @@ class Orchestrator:
             for c in commands:   # 잠금은 발행이 접수된 명령에만 건다
                 self.holds[c.device_id] = snap.as_of + MANUAL_HOLD
             if commands:
-                tell(parsed[3])
+                tell(personalize_ack(parsed[3], [p.identity for p in snap.people if p.room_id == cmd.room_id]))
             elif failed:
                 tell("기기에 명령을 보내지 못했어요.")
             return self._record(plan_id, snap, f"voice_command:{cmd.text}", [], accepted, [], [], "none",

@@ -45,13 +45,27 @@ def interpret_reply(text: str | None, confidence: float | None) -> str:
     return "yes" if yes else "no"
 
 
+# 부를 이름 (11-27 시연 출연자: A = 이효창 MEMBER_D, B = 송정빈 MEMBER_B). 없으면 MEMBER_ 뒤 글자 (MEMBER_A → A)
+DISPLAY_NAMES = {"MEMBER_D": "효창", "MEMBER_B": "정빈"}
+
+
 def display_name(identity: str) -> str:
-    return identity.removeprefix("MEMBER_")
+    return DISPLAY_NAMES.get(identity, identity.removeprefix("MEMBER_"))
 
 
 def question_text(identity: str) -> str:
-    # Node 팀 제안: 대답 형태를 알려 주면 짧은 대답 인식이 안정적
-    return f"{display_name(identity)}님, 주무실 거면 '네'라고 말씀해 주세요."
+    # 11-27 실측: Node가 "응"·"네" 같은 짧은 대답을 이 문장 뒤에서도 인식함 → 대답 형태 안내 문구는 뺌
+    return f"{display_name(identity)}님, 주무실 건가요?"
+
+
+def personalize_ack(ack: str, identities: list[str]) -> str:
+    """직접 명령 대답에 호칭을 넣는다: "네, 불을 켤게요." → "네 효창님, 불을 켤게요."
+    음성 명령에는 누가 말했는지가 없으므로(Node 0.2) 그 방에 신원을 아는 사람이 한 명일 때만 붙이고,
+    여럿이거나 모르면 그대로 둔다."""
+    known = {i for i in identities if i not in ("UNKNOWN", "GUEST")}
+    if len(known) != 1 or not ack.startswith("네, "):
+        return ack
+    return f"네 {display_name(known.pop())}님, " + ack.removeprefix("네, ")
 
 
 def speech_seconds(text: str) -> float:

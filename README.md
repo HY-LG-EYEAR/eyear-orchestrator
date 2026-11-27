@@ -71,7 +71,7 @@ Training data comes from a household simulator ([`dataset/simulate.py`](dataset/
 | Agent proposal | `AgentProposal`: actions, restrictions, questions, scores, reasons | `proposals` in [`decision_t1.json`](examples/scenario/decision_t1.json) |
 | Decision record | `Decision`: proposals, accepted actions, conflicts / options / choices, commands, rejections, speech | [`examples/scenario/`](examples/scenario/) |
 | Device command | `DeviceCommand`: command_id, device_id, action, params, reason_codes | Action names are the nine defined in the contract |
-| Text to speak | `SpeakCommand` (same as eyear-node schema 0.1) | `"A님, 주무실 거면 '네'라고 말씀해 주세요."` (Korean speech) |
+| Text to speak | `SpeakCommand` (same as eyear-node schema 0.1) | `"A님, 주무실 건가요?"` (Korean speech) |
 | LLM output | `LlmSelection`: choices[{conflict_id, option_id, reason}], summary | |
 
 All JSON Schemas are available from the server at `GET /v1/schemas`. Definitions are in [`orchestrator/schemas.py`](orchestrator/schemas.py).

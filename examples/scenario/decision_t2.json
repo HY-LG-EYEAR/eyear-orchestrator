@@ -117,7 +117,7 @@
       "schema_version": "0.1",
       "command_id": "92753ee6-c001-4e96-ab46-b23bf3e955d2",
       "timestamp": "2026-11-13T21:04:30+09:00",
-      "text": "A님, 주무실 거면 '네'라고 말씀해 주세요.",
+      "text": "A님, 주무실 건가요?",
       "expect_reply": true,
       "listen_seconds": 5.0
     }

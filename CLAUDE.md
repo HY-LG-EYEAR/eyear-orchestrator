@@ -43,7 +43,8 @@
 - **11-19 청소기 흐름을 발표 시나리오에 맞춤 (`0ecf7bd`)**: t0 방2 청소 중(남은 방 [방2, 방1]) → 방2 완료 후 [방1] → t1 A 입실 시 "계획 유지 vs 도크 복귀" 충돌을 LLM(실패 시 복귀)이 고름 → 도크에서 방1이 비지 않은 동안 LLM 없이 대기 → t6-3 신선한 EMPTY에서 방1만 시작 → 완료 결과로 회차 종료. 복귀 발행 뒤 청소기 상태가 갱신되기 전에도 다시 묻지 않음. 데모 데이터·예시(`examples/scenario/`) 갱신, 시뮬레이터 맞춤 문서 추가. 테스트 101개(시작 발행 실패 뒤 재시도에도 방2가 들어가지 않는지, UNKNOWN·오래된 EMPTY 대기, LLM 재호출 없음 포함).
 - **11-19 발표 시나리오 점검 (코드 변경 없음)**: 이효창 demo3d.html의 시각(t0 0초 ~ t7-2 106초, t6-1·t6-2 HELD, t7-2 포함)으로 중앙을 재생. LLM 없이 화면 기대 동작과 모두 일치. 이후 방침: 발표 시나리오 정상 동작이 기준, 발행 거절 재시도 2건(10초 전 스냅샷, 질문 재시도 간격)은 발표 전 필수 아님으로 보류.
 - **11-20 팀 저장소 확인 (코드 변경 없음)**: eyear-node `7c371dc`, eyear-worldmodel `973ceb0`, eyear-team `b56a58b`(연결 구조 문서 `docs/connections.html`), eyear-app `f5cf631`(변화 없음). Node 0.2 음성 예시 3종이 이 중앙의 수신 코드를 그대로 통과함을 확인. 이 저장소의 연결 문제 3건 발견(4절).
-- **11-20 시뮬레이터 맞춤 문서 결과 경로 수정(이번 커밋)**: `docs/simulator-alignment.md`의 기기 결과 경로를 팀 연결도(⑥·⑦)대로 시뮬레이터 →(MQTT `.../state`·`.../result`) World Model →(HTTP `/v2/world/device-results`) 중앙으로 고침. 같은 날 CSE406 C·D 문서 초안(저장소 밖 `paper/main_CD.tex`)을 코드 기준으로 작성·점검.
+- **11-20 시뮬레이터 맞춤 문서 결과 경로 수정 (`e63a47f`)**: `docs/simulator-alignment.md`의 기기 결과 경로를 팀 연결도(⑥·⑦)대로 시뮬레이터 →(MQTT `.../state`·`.../result`) World Model →(HTTP `/v2/world/device-results`) 중앙으로 고침. 같은 날 CSE406 C·D 문서 초안(저장소 밖 `paper/main_CD.tex`)을 코드 기준으로 작성·점검.
+- **11-27 호칭 (신반석, 이번 커밋)**: 부를 이름 표 `voice.DISPLAY_NAMES`(MEMBER_D 효창, MEMBER_B 정빈, 없으면 MEMBER_ 뒤 글자). 질문은 "효창님, 주무실 건가요?"(11-26 실제 Node 시험에서 이 문장 뒤 "응"을 인식해 대답 형태 안내를 뺌). 직접 명령 대답은 그 방에 신원을 아는 사람이 한 명이면 "네 효창님, 불을 켤게요."(음성 명령에 화자 필드가 없어 1인일 때만). 11-26 AWS EC2 시험에서 서버에 임시로 넣었던 것을 정식 반영. 예시·README 문장 갱신. 테스트 102개.
 
 ## 4. 남은 문제
 **발표 시나리오 관련 (11-19)**
@@ -51,7 +52,6 @@
 - t1 판단(LLM 최대 8초) 동안 청소기가 방1에 들어가지 않도록 시뮬레이터가 맞춰야 함(`docs/simulator-alignment.md` 3절). 실제 OpenAI 호출로 t1을 리허설한 적 없음.
 - 3D 화면은 아직 자체 임시 중앙·0.1 형식. 동작 이름 변환, 결과 HTTP 보고, replay 세션, 기기 상태 주기 보고 필요(`docs/simulator-alignment.md`).
 - 대답은 고정 시각이 아니라 speak의 `command_id`를 받은 뒤 보내야 함.
-- 시연의 A는 identity `MEMBER_D`(이효창, 11-19 Node·World Model 반영). 지금 코드로는 질문이 "D님, 주무실 거면 ..."으로 나감. 부를 이름 대응을 둘지 미정.
 - 팀 연결 구조 기준 문서: eyear-team `docs/connections.html`(MQTT는 신반석 노트북 mosquitto, 같은 와이파이 1883. 월드모델→중앙은 HTTP). 기기 결과는 시뮬레이터 →(MQTT) 월드모델 →(HTTP `/v2/world/device-results`) 중앙.
 
 **이 저장소: 실제 연결 전에 고칠 것 (11-20 확인)**

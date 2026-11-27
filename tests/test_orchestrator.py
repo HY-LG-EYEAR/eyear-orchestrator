@@ -299,6 +299,18 @@ def test_voice_command_from_unregistered_node_is_ignored_but_works_while_paused(
     assert orc.on_voice_command(VoiceCommand(node_id="intruder", room_id="room1", text="불 켜줘", confidence=0.9)) is None
     d = orc.on_voice_command(VoiceCommand(node_id="node_room1", room_id="room1", text="불 켜줘", confidence=0.9))
     assert [(c.device_id, c.params) for c in d.commands] == [("light_room1", {"power": "on"})]
+    assert d.speech[-1].text == "네 A님, 불을 켤게요."   # 방1에 신원을 아는 사람이 한 명 → 호칭
+
+
+def test_speech_uses_display_names():
+    from orchestrator.voice import personalize_ack, question_text
+
+    assert question_text("MEMBER_D") == "효창님, 주무실 건가요?"
+    assert question_text("MEMBER_A") == "A님, 주무실 건가요?"          # 표에 없으면 MEMBER_ 뒤 글자
+    assert personalize_ack("네, 불을 켤게요.", ["MEMBER_D"]) == "네 효창님, 불을 켤게요."
+    assert personalize_ack("네, 불을 켤게요.", ["MEMBER_D", "MEMBER_B"]) == "네, 불을 켤게요."  # 누가 말했는지 모름
+    assert personalize_ack("네, 불을 켤게요.", ["UNKNOWN"]) == "네, 불을 켤게요."
+    assert personalize_ack("네, 불을 켤게요.", []) == "네, 불을 켤게요."
 
 
 def test_yes_while_paused_is_applied_after_resume():

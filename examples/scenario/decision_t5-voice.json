@@ -43,7 +43,7 @@
       "schema_version": "0.1",
       "command_id": "21ba10b7-3404-4631-bc0f-a0d45268ae79",
       "timestamp": "2026-11-13T21:40:00+09:00",
-      "text": "네, 불을 켤게요.",
+      "text": "네 A님, 불을 켤게요.",
       "expect_reply": false,
       "listen_seconds": 5.0
     }
