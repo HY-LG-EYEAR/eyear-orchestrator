@@ -1,4 +1,4 @@
-# EYEAR Orchestrator
+# LG EYEAR Orchestrator
 
 Role-based agents and central decision-making for [EYEAR](https://github.com/HY-LG-EYEAR).
 
