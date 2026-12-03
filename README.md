@@ -1,6 +1,8 @@
 # EYEAR Orchestrator
 
-Role-based agents and central decision-making for [EYEAR](https://github.com/HY-LG-EYEAR). **Maintainer: Jungbin Song**
+Role-based agents and central decision-making for [EYEAR](https://github.com/HY-LG-EYEAR).
+
+**Maintainer: Jungbin Song**
 
 The Orchestrator reads the home-wide state sent by the World Model (WorldSnapshot 2.0). Cleaning, Noise, Temperature, and Lighting agents make proposals, and the central decision layer turns them into appliance commands and Node speech (questions and replies).
 
