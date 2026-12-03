@@ -4,7 +4,7 @@ Role-based agents and central decision-making for [EYEAR](https://github.com/HY-
 
 The Orchestrator reads the home-wide state sent by the World Model (WorldSnapshot 2.0). Cleaning, Noise, Temperature, and Lighting agents make proposals, and the central decision layer turns them into appliance commands and Node speech (questions and replies).
 
-> Status: **draft v0.1** — it runs and passes its tests, but may change as the team agrees on the remaining interfaces (contract v2.1, command and result routes, application integration).
+> **Status:** deployed on AWS EC2 as a systemd service and used in the end-to-end demo: Node → MQTT broker → World Model → Orchestrator → appliance simulator, with questions spoken back through the Node.
 
 ## Flow
 
@@ -71,12 +71,12 @@ Training data comes from a household simulator ([`dataset/simulate.py`](dataset/
 | Agent proposal | `AgentProposal`: actions, restrictions, questions, scores, reasons | `proposals` in [`decision_t1.json`](examples/scenario/decision_t1.json) |
 | Decision record | `Decision`: proposals, accepted actions, conflicts / options / choices, commands, rejections, speech | [`examples/scenario/`](examples/scenario/) |
 | Device command | `DeviceCommand`: command_id, device_id, action, params, reason_codes | Action names are the nine defined in the contract |
-| Text to speak | `SpeakCommand` (same as eyear-node schema 0.1) | `"A님, 주무실 건가요?"` (Korean speech) |
+| Text to speak | `SpeakCommand` (eyear-node voice format; Node schema 0.1 and 0.2 are both accepted) | `"효창님, 주무실 건가요?"` (Korean speech) |
 | LLM output | `LlmSelection`: choices[{conflict_id, option_id, reason}], summary | |
 
 All JSON Schemas are available from the server at `GET /v1/schemas`. Definitions are in [`orchestrator/schemas.py`](orchestrator/schemas.py).
 
-## Interfaces (draft, to be agreed)
+## Interfaces
 
 | Direction | Route |
 |---|---|
@@ -93,19 +93,22 @@ Python 3.11 or later. Create the virtual environment in `.venv` inside the repos
 
 ```bash
 python -m venv .venv
-.venv/Scripts/python -m pip install -e ".[dev]"      # macOS/Linux: .venv/bin/python
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
 ```
 
 Copy `.env.example` to `.env` and fill in `OPENAI_API_KEY` to enable LLM arbitration (default model `gpt-6-luna`, reasoning effort `low`). Without a key, only the deterministic choice is used.
 
 ```bash
-.venv/Scripts/python -m orchestrator.demo                  # replay the demo scenario t0–t7 (no network)
-.venv/Scripts/python -m orchestrator.demo --llm             # let the LLM choose in conflicts
-.venv/Scripts/python -m orchestrator.demo --reply none      # no answer to the sleep question
-.venv/Scripts/python -m dataset.train                       # generate data and train the 4 models (about 30 s)
-.venv/Scripts/python -m orchestrator.server                 # http://127.0.0.1:8765, docs at /docs
-.venv/Scripts/python -m pytest                              # tests
+python -m orchestrator.demo                  # replay the demo scenario t0–t7 (no network)
+python -m orchestrator.demo --llm            # let the LLM choose in conflicts
+python -m orchestrator.demo --reply none     # no answer to the sleep question
+python -m dataset.train                      # generate data and train the 4 models (about 30 s)
+python -m orchestrator.server                # http://127.0.0.1:8765, docs at /docs
+pytest                                       # tests
 ```
+
+Settings come from `.env` or the environment: `MQTT_HOST`, `MQTT_PORT` (Node voice and device commands; empty = HTTP only), `DEVICE_TRANSPORT` (`mock` completes commands immediately, `mqtt` publishes them to the appliance simulator), `TRACE_PATH` (decision log). The server address is set with the `HOST` and `PORT` environment variables (default `127.0.0.1:8765`). In the EC2 deployment the Orchestrator runs with `DEVICE_TRANSPORT=mqtt` against the broker's internal port.
 
 If the model files cannot be loaded because of a different scikit-learn version, recreate them with `python -m dataset.train`.
 
@@ -117,13 +120,13 @@ orchestrator/   contract.py (input contract)  schemas.py (output formats)  featu
 dataset/        simulate.py (household simulator)  train.py (training and evaluation)  samples/ (200 rows per table)
 models/         the 4 trained models and model_card.json
 examples/       snapshot_t2.json (contract example), scenario/ (t0–t7 input snapshots and decision records)
-docs/           simulator-alignment.md (vacuum states, commands and results the simulator must match)
+docs/           simulator-alignment.md (Korean: vacuum states, commands and results the simulator must match)
 tests/
 ```
 
-## Not decided yet
+## Limitations
 
-- Agreement on World Model contract v2.1 (session registration, device command and result routes, `stable_since`, etc.)
-- Control and display formats exchanged with the app (Expo app, Spring Boot backend)
-- Authentication for the HTTP API and MQTT (required before deploying beyond a local network)
-- MQTT broker location for the demo, and where the server is deployed (local or cloud)
+- The HTTP API and the Orchestrator's MQTT connection have no authentication. On the EC2 server the Orchestrator listens only on localhost and uses the broker's internal port, which is not reachable from outside.
+- The agent models are trained on simulated households (see above); their metrics do not show accuracy in a real home.
+- Appliances are simulated. Device commands follow the action names in the contract, not the LG ThinQ API.
+- The app does not yet call `/v1/control` or display `/v1/decisions`.

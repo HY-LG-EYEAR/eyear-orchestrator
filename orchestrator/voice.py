@@ -45,7 +45,7 @@ def interpret_reply(text: str | None, confidence: float | None) -> str:
     return "yes" if yes else "no"
 
 
-# 부를 이름 (11-27 시연 출연자: A = 이효창 MEMBER_D, B = 송정빈 MEMBER_B). 없으면 MEMBER_ 뒤 글자 (MEMBER_A → A)
+# 시연에서 부른 이름. 없으면 MEMBER_ 뒤 글자 (MEMBER_A → A)
 DISPLAY_NAMES = {"MEMBER_D": "효창", "MEMBER_B": "정빈"}
 
 

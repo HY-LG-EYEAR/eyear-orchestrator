@@ -21,8 +21,9 @@ runs/
 data/
 *.log
 
-# 개인 설정
-.claude/settings.local.json
+# 개인 설정 (Claude Code 작업 지시 포함)
+CLAUDE.md
+.claude/
 .vscode/
 .idea/
 .DS_Store

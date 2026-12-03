@@ -3,8 +3,8 @@
 - AgentProposal: 에이전트 4개의 공통 출력
 - Conflict / Option: 충돌할 때 LLM(또는 fallback)에 주는 선택지
 - LlmSelection: LLM의 구조화 출력 (선택지 ID만 고름)
-- DeviceCommand / DeviceResult: 기기 어댑터와 주고받는 메시지 (계약 v2.1 6절 제안)
-- SpeakCommand / VoiceReply / VoiceCommand: Node 음성 메시지 (eyear-node schema 0.1과 같은 형식)
+- DeviceCommand / DeviceResult: 기기 어댑터와 주고받는 메시지 (계약 v2.1 6절)
+- SpeakCommand / VoiceReply / VoiceCommand: Node 음성 메시지 (eyear-node 음성 형식. Node schema 0.1·0.2 모두 받음)
 - Decision: 판단 1회의 기록 (앱·시뮬레이션 화면 표시용)
 """
 

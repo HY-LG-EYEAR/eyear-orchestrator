@@ -1,4 +1,4 @@
-"""WorldSnapshot 2.0 — World Model → Orchestrator 입력 계약 (v2 초안 / v2.1 문서).
+"""WorldSnapshot 2.0 — World Model → Orchestrator 입력 계약 (v2.1 문서). 기준 구현은 eyear-worldmodel worldmodel/contract/.
 
 모든 키는 필수이고(nullable도 null로 보냄), 정의하지 않은 키는 거부한다.
 계약이 바뀌면 이 파일과 features.py만 고친다.
