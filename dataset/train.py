@@ -1,7 +1,7 @@
 """시뮬레이터 데이터로 에이전트 모델 4개(채택 모델)를 학습하고 규칙 baseline과 비교해 기록한다.
 
     python -m dataset.train                 # 기본: 32가구 × 28일
-    python -m dataset.train --households 16 --days 14 --save   # data/에 전체 표 저장(git 제외)
+    python -m dataset.train --save          # data/에 전체 표 저장(git 제외)
 
 결과
 - models/{cleaning,noise,temperature,lighting}.joblib  (채택 모델)

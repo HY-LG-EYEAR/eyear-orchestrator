@@ -80,7 +80,7 @@ class Household:
         return 1.0 if src == dst else self.infl_true.get((src, dst), 0.05)
 
 
-def simulate(households: int = 16, days: int = 14, seed: int = 7):
+def simulate(households: int = 32, days: int = 28, seed: int = 7):
     """학습 행을 만든다. 반환: {agent: [(household, features, label), ...]}"""
     out = {"cleaning": [], "noise": [], "temperature": [], "lighting": []}
     for hid in range(households):
