@@ -1,5 +1,5 @@
 {
-  "plan_id": "c56d46fb-cf3d-4188-8319-499bf658772f",
+  "plan_id": "b34a6a27-e368-44c1-93db-c77a22885e3c",
   "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
   "world_revision": 110,
   "decided_at": "2026-11-13T21:04:30+09:00",
@@ -26,11 +26,11 @@
       "keeps": [],
       "questions": [],
       "scores": {
-        "urgency:room2": 0.08,
-        "urgency:room1": 0.358
+        "urgency:room2": 0.265,
+        "urgency:room1": 0.762
       },
       "reasons": [],
-      "model": "hgb@0.1"
+      "model": "poly2_linear@0.2"
     },
     {
       "agent": "noise",
@@ -49,11 +49,11 @@
       "keeps": [],
       "questions": [],
       "scores": {
-        "disturb:washer_01:room1": 0.84,
-        "disturb:washer_01:living": 0.146
+        "disturb:washer_01:room1": 0.806,
+        "disturb:washer_01:living": 0.149
       },
       "reasons": [],
-      "model": "logreg@0.1"
+      "model": "mlp@0.2"
     },
     {
       "agent": "temperature",
@@ -68,7 +68,7 @@
         "target:ac_living": 26.0
       },
       "reasons": [],
-      "model": "ridge@0.1"
+      "model": "linear_elasticnet@0.2"
     },
     {
       "agent": "lighting",
@@ -97,7 +97,7 @@
       "questions": [],
       "scores": {},
       "reasons": [],
-      "model": "logreg@0.1"
+      "model": "hist_gradient_boosting@0.2"
     }
   ],
   "accepted": [
@@ -124,8 +124,8 @@
   "commands": [
     {
       "schema_version": "2.0",
-      "command_id": "e091b12d-9e12-4e40-a568-d4ac91e4e7fe",
-      "plan_id": "c56d46fb-cf3d-4188-8319-499bf658772f",
+      "command_id": "1b4271a7-e362-4f8d-bd5d-1f61cebe9529",
+      "plan_id": "b34a6a27-e368-44c1-93db-c77a22885e3c",
       "issued_at": "2026-11-13T21:04:30+09:00",
       "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
       "based_on_revision": 110,
@@ -141,8 +141,8 @@
     },
     {
       "schema_version": "2.0",
-      "command_id": "d9890160-ac18-4cea-8d74-a286411c5dbc",
-      "plan_id": "c56d46fb-cf3d-4188-8319-499bf658772f",
+      "command_id": "4f15d049-1761-4685-875a-8f56ac36d539",
+      "plan_id": "b34a6a27-e368-44c1-93db-c77a22885e3c",
       "issued_at": "2026-11-13T21:04:30+09:00",
       "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
       "based_on_revision": 110,

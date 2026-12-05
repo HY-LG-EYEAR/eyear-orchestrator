@@ -1,5 +1,5 @@
 {
-  "plan_id": "2ea59787-52dc-4eab-a318-0bf0921ce01c",
+  "plan_id": "da0947b6-0b56-478f-b187-01ab4e600ba4",
   "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
   "world_revision": 114,
   "decided_at": "2026-11-13T21:40:00+09:00",
@@ -21,8 +21,8 @@
   "commands": [
     {
       "schema_version": "2.0",
-      "command_id": "866c48d8-d760-48ee-b46b-77ca675df955",
-      "plan_id": "2ea59787-52dc-4eab-a318-0bf0921ce01c",
+      "command_id": "9581b12c-5d01-416b-9ccf-cecf13215b2b",
+      "plan_id": "da0947b6-0b56-478f-b187-01ab4e600ba4",
       "issued_at": "2026-11-13T21:40:00+09:00",
       "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
       "based_on_revision": 114,
@@ -41,7 +41,7 @@
   "speech": [
     {
       "schema_version": "0.1",
-      "command_id": "21ba10b7-3404-4631-bc0f-a0d45268ae79",
+      "command_id": "0c674590-7d25-4cbf-847c-07e19600aa20",
       "timestamp": "2026-11-13T21:40:00+09:00",
       "text": "네 A님, 불을 켤게요.",
       "expect_reply": false,

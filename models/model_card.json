@@ -1,6 +1,6 @@
 {
-  "version": "0.1",
-  "trained_at": "2026-11-18T10:12:02+00:00",
+  "version": "0.2",
+  "trained_at": "2026-12-05T08:47:27+00:00",
   "env": {
     "python": "3.13.1",
     "scikit-learn": "1.9.1",
@@ -8,79 +8,159 @@
     "joblib": "1.6.0"
   },
   "data": {
-    "households": 16,
-    "days": 14,
+    "households": 32,
+    "days": 28,
     "seed": 7,
-    "split": "가구 0~11 학습, 12~15 평가"
+    "split": "households 0..23 train, 24..31 test",
+    "validation": "GroupKFold(4) by household within the training households"
   },
+  "selection": "docs/model-selection.md",
   "agents": {
     "cleaning": {
-      "rows_train": 48384,
-      "rows_test": 16128,
-      "rule": {
-        "mae": 0.3107
+      "model": "poly2_linear",
+      "task": "regression",
+      "primary_metric": "mae",
+      "rows_train": 193536,
+      "rows_test": 64512,
+      "rule_test": {
+        "mae": 0.3025,
+        "rmse": 0.3633,
+        "r2": -2.4779
       },
-      "hgb": {
-        "mae": 0.0626
+      "cv": {
+        "mean": 0.0658,
+        "std": 0.0051,
+        "folds": [
+          0.0742,
+          0.065,
+          0.0607,
+          0.0634
+        ]
       },
-      "ridge": {
-        "mae": 0.0663
+      "train": {
+        "mae": 0.0638,
+        "rmse": 0.0839,
+        "r2": 0.7784
       },
-      "chosen": "hgb"
+      "test": {
+        "mae": 0.0709,
+        "rmse": 0.0954,
+        "r2": 0.7604
+      },
+      "fit_seconds": 1.7,
+      "file_kb": 3.3,
+      "predict_1row_ms": 1.967
     },
     "noise": {
-      "rows_train": 25718,
-      "rows_test": 7861,
-      "rule": {
-        "auc": 0.7793,
-        "log_loss": 0.5815,
-        "brier": 0.1891
+      "model": "mlp",
+      "task": "classification",
+      "primary_metric": "log_loss",
+      "rows_train": 62484,
+      "rows_test": 22173,
+      "rule_test": {
+        "log_loss": 0.5419,
+        "auc": 0.7841,
+        "accuracy": 0.7528,
+        "brier": 0.175
       },
-      "logreg": {
-        "auc": 0.8301,
-        "log_loss": 0.5002,
-        "brier": 0.165
+      "cv": {
+        "mean": 0.4854,
+        "std": 0.007,
+        "folds": [
+          0.4915,
+          0.4837,
+          0.4917,
+          0.4747
+        ]
       },
-      "hgb": {
-        "auc": 0.8272,
-        "log_loss": 0.4996,
-        "brier": 0.1656
+      "train": {
+        "log_loss": 0.4746,
+        "auc": 0.845,
+        "accuracy": 0.7646,
+        "brier": 0.1572
       },
-      "chosen": "logreg"
+      "test": {
+        "log_loss": 0.4833,
+        "auc": 0.8361,
+        "accuracy": 0.7681,
+        "brier": 0.1588
+      },
+      "fit_seconds": 10.7,
+      "file_kb": 71.9,
+      "predict_1row_ms": 3.068
     },
     "temperature": {
-      "rows_train": 67928,
-      "rows_test": 21340,
-      "rule": {
-        "mae": 0.6762
+      "model": "linear_elasticnet",
+      "task": "regression",
+      "primary_metric": "mae",
+      "rows_train": 265704,
+      "rows_test": 97552,
+      "rule_test": {
+        "mae": 0.7003,
+        "rmse": 0.8601,
+        "r2": 0.8929
       },
-      "ridge": {
-        "mae": 0.3256
+      "cv": {
+        "mean": 0.3681,
+        "std": 0.059,
+        "folds": [
+          0.2722,
+          0.387,
+          0.3802,
+          0.4332
+        ]
       },
-      "hgb": {
-        "mae": 0.3253
+      "train": {
+        "mae": 0.3583,
+        "rmse": 0.4545,
+        "r2": 0.9717
       },
-      "chosen": "ridge"
+      "test": {
+        "mae": 0.3968,
+        "rmse": 0.4866,
+        "r2": 0.9657
+      },
+      "fit_seconds": 0.21,
+      "file_kb": 1.2,
+      "predict_1row_ms": 3.251
     },
     "lighting": {
-      "rows_train": 12771,
-      "rows_test": 3728,
-      "rule": {
-        "auc": 0.6549,
-        "log_loss": 0.5217,
-        "brier": 0.1825
+      "model": "hist_gradient_boosting",
+      "task": "classification",
+      "primary_metric": "log_loss",
+      "rows_train": 49198,
+      "rows_test": 18976,
+      "rule_test": {
+        "log_loss": 0.52,
+        "auc": 0.6565,
+        "accuracy": 0.5782,
+        "brier": 0.1828
       },
-      "logreg": {
-        "auc": 0.7941,
-        "log_loss": 0.3028,
-        "brier": 0.0861
+      "cv": {
+        "mean": 0.2289,
+        "std": 0.0091,
+        "folds": [
+          0.2436,
+          0.2221,
+          0.2294,
+          0.2205
+        ]
       },
-      "hgb": {
-        "auc": 0.8206,
-        "log_loss": 0.292,
-        "brier": 0.0836
+      "train": {
+        "log_loss": 0.2234,
+        "auc": 0.8568,
+        "accuracy": 0.9182,
+        "brier": 0.0629
       },
-      "chosen": "logreg"
+      "test": {
+        "log_loss": 0.2493,
+        "auc": 0.8376,
+        "accuracy": 0.9079,
+        "brier": 0.0705
+      },
+      "fit_seconds": 0.41,
+      "file_kb": 111.3,
+      "predict_1row_ms": 3.342
     }
   }
 }

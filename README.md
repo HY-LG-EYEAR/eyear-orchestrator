@@ -55,16 +55,18 @@ Field definitions are in [`orchestrator/contract.py`](orchestrator/contract.py),
 
 ## Agent models
 
-All models use scikit-learn. Each model file is a few KB to about 200 KB and runs on a CPU. If a model file is missing, the agent uses its rule baseline.
+All models use scikit-learn (version pinned to 1.9.1 in the EC2 deployment, the same as training). Each model file is 1–115 KB and predicts one row in a few milliseconds on a CPU. If a model file is missing, the agent uses its rule baseline.
 
-| Agent | What the model predicts | Chosen model | Other candidates compared | How it is used |
-|---|---|---|---|---|
-| Cleaning | Cleaning need per room, 0–1 (trained on the simulator's hidden dust level; not a measured contamination value) | HistGradientBoosting regression | Ridge, rule | Evidence the LLM sees in a conflict (`urgency:room`). The cleaning order itself comes from the routine |
-| Noise | Disturbance probability per (device mode, room) | Logistic regression | HistGradientBoosting, rule | 0.5 or higher → propose low-noise mode for the washer or purifier |
-| Temperature | Thermal sensation (+ too warm / − too cool) per (person, set temperature) | Ridge regression | HistGradientBoosting, rule | Set temperature that minimizes the sum of squared sensations of the people in the room |
-| Lighting | Sleep-intent probability of a resting person | Logistic regression | HistGradientBoosting, rule | 0.3 or higher → ask whether the person is going to sleep |
+| Agent | What the model predicts | Chosen model | Validation (CV) | Test | Rule baseline (test) | How it is used |
+|---|---|---|---|---|---|---|
+| Cleaning | Cleaning need per room, 0–1 (trained on the simulator's hidden dust level; not a measured contamination value) | Degree-2 polynomial features + Ridge regression (`poly2_linear`) | MAE 0.0658 ± 0.0051 | MAE 0.0709 | MAE 0.3025 | Evidence the LLM sees in a conflict (`urgency:room`). The cleaning order itself comes from the routine |
+| Noise | Disturbance probability per (device mode, room) | MLP classifier, 64-32 hidden units (`mlp`) | log loss 0.4854 ± 0.0070 | log loss 0.4833 | log loss 0.5419 | 0.5 or higher → propose low-noise mode for the washer or purifier |
+| Temperature | Thermal sensation (+ too warm / − too cool) per (person, set temperature) | ElasticNet linear regression (`linear_elasticnet`) | MAE 0.3681 ± 0.0590 | MAE 0.3968 | MAE 0.7003 | Set temperature that minimizes the sum of squared sensations of the people in the room |
+| Lighting | Sleep-intent probability of a resting person | HistGradientBoosting classifier (`hist_gradient_boosting`) | log loss 0.2289 ± 0.0091 | log loss 0.2493 | log loss 0.5200 | 0.3 or higher → ask whether the person is going to sleep |
 
-Training data comes from a household simulator ([`dataset/simulate.py`](dataset/simulate.py)). It builds the same WorldSnapshot objects and uses the same feature functions ([`orchestrator/features.py`](orchestrator/features.py)) as the running service, and labels come only from the simulator's hidden state. Rows are taken every 15 simulated minutes. Evaluation is a household-level split (train / test, no separate validation set), and the adopted candidate is fixed in `dataset/train.py`. Metrics and library versions are in [`models/model_card.json`](models/model_card.json). **These are simulated data, so the metrics do not indicate accuracy in a real home.** A model file that is broken or was trained with a different feature order is ignored, and the agent falls back to its rule.
+Training data comes from a household simulator ([`dataset/simulate.py`](dataset/simulate.py)). It builds the same WorldSnapshot objects and uses the same feature functions ([`orchestrator/features.py`](orchestrator/features.py)) as the running service, and labels come only from the simulator's hidden state. Rows are taken every 15 simulated minutes; the default data set is 32 households × 28 days (seed 7). Households 0–23 are used for training and 24–31 for testing, so no household appears in both. Models are compared by 4-fold household-level cross-validation (GroupKFold) inside the training households; the test households are used only to report results. Every model has the same preprocessing (median imputation with missing-value indicators, then standardization).
+
+The chosen model for each agent is the candidate with the best cross-validation score among nine model families (linear, L2, ElasticNet, degree-2 polynomial, decision tree, random forest, extra trees, histogram gradient boosting, MLP), compared together with the rule baseline and the previous configurations. The full comparison — every candidate's validation, training and test metrics, fit time, file size and prediction time — is in [`docs/model-selection.md`](docs/model-selection.md), and `python -m dataset.compare` reproduces it. Metrics of the shipped models and library versions are in [`models/model_card.json`](models/model_card.json). **These are simulated data, so the metrics do not indicate accuracy in a real home.** A model file that is broken or was trained with a different feature order is ignored, and the agent falls back to its rule.
 
 ## Output formats
 
@@ -105,7 +107,8 @@ Copy `.env.example` to `.env` and fill in `OPENAI_API_KEY` to enable LLM arbitra
 python -m orchestrator.demo                  # replay the demo scenario t0–t7 (no network)
 python -m orchestrator.demo --llm            # let the LLM choose in conflicts
 python -m orchestrator.demo --reply none     # no answer to the sleep question
-python -m dataset.train                      # generate data and train the 4 models (about 30 s)
+python -m dataset.train                      # generate data and train the 4 models (about 2 min)
+python -m dataset.compare                    # compare all candidates, results in runs/compare/ (about 12 min)
 python -m orchestrator.server                # http://127.0.0.1:8765, docs at /docs
 pytest                                       # tests
 ```
@@ -119,10 +122,12 @@ If the model files cannot be loaded because of a different scikit-learn version,
 ```text
 orchestrator/   contract.py (input contract)  schemas.py (output formats)  features.py  agents.py  central.py
                 voice.py  llm.py  server.py  config.py  fixtures.py (snapshot builder, scenario)  demo.py
-dataset/        simulate.py (household simulator)  train.py (training and evaluation)  samples/ (200 rows per table)
+dataset/        simulate.py (household simulator)  train.py (training and evaluation)
+                compare.py (candidate comparison)  samples/ (200 rows per table)
 models/         the 4 trained models and model_card.json
 examples/       snapshot_t2.json (contract example), scenario/ (t0–t7 input snapshots and decision records)
 docs/           simulator-alignment.md (Korean: vacuum states, commands and results the simulator must match)
+                model-selection.md (candidate comparison and model choice)  model-selection/ (raw results)
 tests/
 ```
 

@@ -1,5 +1,5 @@
 {
-  "plan_id": "3fe06083-4d92-4c4f-9f76-ed0406b8d0d8",
+  "plan_id": "0422f483-f5f3-4474-9d33-2680a9f91075",
   "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
   "world_revision": 105,
   "decided_at": "2026-11-13T21:02:10+09:00",
@@ -22,11 +22,11 @@
       ],
       "questions": [],
       "scores": {
-        "urgency:room2": 0.08,
-        "urgency:room1": 0.358
+        "urgency:room2": 0.269,
+        "urgency:room1": 0.764
       },
       "reasons": [],
-      "model": "hgb@0.1"
+      "model": "poly2_linear@0.2"
     },
     {
       "agent": "noise",
@@ -52,12 +52,12 @@
       "keeps": [],
       "questions": [],
       "scores": {
-        "disturb:vacuum_01:room1": 0.817,
-        "disturb:washer_01:room1": 0.606,
-        "disturb:washer_01:living": 0.187
+        "disturb:vacuum_01:room1": 0.916,
+        "disturb:washer_01:room1": 0.86,
+        "disturb:washer_01:living": 0.251
       },
       "reasons": [],
-      "model": "logreg@0.1"
+      "model": "mlp@0.2"
     },
     {
       "agent": "temperature",
@@ -89,7 +89,7 @@
         "target:ac_living": 26.0
       },
       "reasons": [],
-      "model": "ridge@0.1"
+      "model": "linear_elasticnet@0.2"
     },
     {
       "agent": "lighting",
@@ -101,7 +101,7 @@
       "questions": [],
       "scores": {},
       "reasons": [],
-      "model": "logreg@0.1"
+      "model": "hist_gradient_boosting@0.2"
     }
   ],
   "accepted": [
@@ -183,8 +183,8 @@
   "commands": [
     {
       "schema_version": "2.0",
-      "command_id": "88cb105e-ec8b-46d1-8fdc-c26956694fd1",
-      "plan_id": "3fe06083-4d92-4c4f-9f76-ed0406b8d0d8",
+      "command_id": "77329b59-06d6-4c14-b259-8fbb0feb2a18",
+      "plan_id": "0422f483-f5f3-4474-9d33-2680a9f91075",
       "issued_at": "2026-11-13T21:02:10+09:00",
       "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
       "based_on_revision": 105,
@@ -200,8 +200,8 @@
     },
     {
       "schema_version": "2.0",
-      "command_id": "095d4041-d3a5-4dc6-affb-402af892cfe2",
-      "plan_id": "3fe06083-4d92-4c4f-9f76-ed0406b8d0d8",
+      "command_id": "9ae27305-c50c-47b2-98f6-49271cd35ec3",
+      "plan_id": "0422f483-f5f3-4474-9d33-2680a9f91075",
       "issued_at": "2026-11-13T21:02:10+09:00",
       "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
       "based_on_revision": 105,
@@ -217,8 +217,8 @@
     },
     {
       "schema_version": "2.0",
-      "command_id": "aedb0603-1626-4338-bf93-1102765af700",
-      "plan_id": "3fe06083-4d92-4c4f-9f76-ed0406b8d0d8",
+      "command_id": "8233502a-9d76-435a-b406-cbbb4dc49046",
+      "plan_id": "0422f483-f5f3-4474-9d33-2680a9f91075",
       "issued_at": "2026-11-13T21:02:10+09:00",
       "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
       "based_on_revision": 105,
@@ -234,8 +234,8 @@
     },
     {
       "schema_version": "2.0",
-      "command_id": "aa769d69-cdff-44fd-82ea-4d3b0261f401",
-      "plan_id": "3fe06083-4d92-4c4f-9f76-ed0406b8d0d8",
+      "command_id": "d7272fa9-60b3-4be1-8816-fc559c1cca78",
+      "plan_id": "0422f483-f5f3-4474-9d33-2680a9f91075",
       "issued_at": "2026-11-13T21:02:10+09:00",
       "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
       "based_on_revision": 105,

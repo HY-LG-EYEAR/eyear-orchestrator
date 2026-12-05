@@ -1,5 +1,5 @@
 {
-  "plan_id": "f2d0b16c-005a-41ca-8f46-8993a1523bf3",
+  "plan_id": "653c1ddb-2676-4371-bb77-edbc959c107c",
   "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
   "world_revision": 121,
   "decided_at": "2026-11-13T22:56:10+09:00",
@@ -14,11 +14,11 @@
       "keeps": [],
       "questions": [],
       "scores": {
-        "urgency:room2": 0.076,
-        "urgency:room1": 0.076
+        "urgency:room2": 0.085,
+        "urgency:room1": 0.073
       },
       "reasons": [],
-      "model": "hgb@0.1"
+      "model": "poly2_linear@0.2"
     },
     {
       "agent": "noise",
@@ -29,10 +29,10 @@
       "keeps": [],
       "questions": [],
       "scores": {
-        "disturb:washer_01:living": 0.203
+        "disturb:washer_01:living": 0.333
       },
       "reasons": [],
-      "model": "logreg@0.1"
+      "model": "mlp@0.2"
     },
     {
       "agent": "temperature",
@@ -63,7 +63,7 @@
         "target:ac_living": 25.0
       },
       "reasons": [],
-      "model": "ridge@0.1"
+      "model": "linear_elasticnet@0.2"
     },
     {
       "agent": "lighting",
@@ -75,7 +75,7 @@
       "questions": [],
       "scores": {},
       "reasons": [],
-      "model": "logreg@0.1"
+      "model": "hist_gradient_boosting@0.2"
     }
   ],
   "accepted": [
@@ -102,8 +102,8 @@
   "commands": [
     {
       "schema_version": "2.0",
-      "command_id": "5f02820b-96f1-4013-8b6f-8d5189cc0cc5",
-      "plan_id": "f2d0b16c-005a-41ca-8f46-8993a1523bf3",
+      "command_id": "cf9d62ed-b73c-40f2-9850-fc40557307d5",
+      "plan_id": "653c1ddb-2676-4371-bb77-edbc959c107c",
       "issued_at": "2026-11-13T22:56:10+09:00",
       "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
       "based_on_revision": 121,
@@ -119,8 +119,8 @@
     },
     {
       "schema_version": "2.0",
-      "command_id": "ac8443a1-2240-4544-9bc5-32d07c67ae95",
-      "plan_id": "f2d0b16c-005a-41ca-8f46-8993a1523bf3",
+      "command_id": "913dbbc2-6612-4b90-8912-71d3e9ee1cf1",
+      "plan_id": "653c1ddb-2676-4371-bb77-edbc959c107c",
       "issued_at": "2026-11-13T22:56:10+09:00",
       "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
       "based_on_revision": 121,

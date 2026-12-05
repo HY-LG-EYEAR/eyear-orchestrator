@@ -1,5 +1,5 @@
 {
-  "plan_id": "b2bef2d0-78b9-49fc-856e-95870c79dbf3",
+  "plan_id": "d45054b3-c2be-4673-a8ea-4935040ceec2",
   "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
   "world_revision": 117,
   "decided_at": "2026-11-13T22:55:20+09:00",
@@ -26,11 +26,11 @@
       "keeps": [],
       "questions": [],
       "scores": {
-        "urgency:room2": 0.076,
-        "urgency:room1": 0.464
+        "urgency:room2": 0.086,
+        "urgency:room1": 0.702
       },
       "reasons": [],
-      "model": "hgb@0.1"
+      "model": "poly2_linear@0.2"
     },
     {
       "agent": "noise",
@@ -50,10 +50,10 @@
       "keeps": [],
       "questions": [],
       "scores": {
-        "disturb:washer_01:living": 0.16
+        "disturb:washer_01:living": 0.195
       },
       "reasons": [],
-      "model": "logreg@0.1"
+      "model": "mlp@0.2"
     },
     {
       "agent": "temperature",
@@ -76,7 +76,7 @@
         "target:ac_living": 26.0
       },
       "reasons": [],
-      "model": "ridge@0.1"
+      "model": "linear_elasticnet@0.2"
     },
     {
       "agent": "lighting",
@@ -88,7 +88,7 @@
       "questions": [],
       "scores": {},
       "reasons": [],
-      "model": "logreg@0.1"
+      "model": "hist_gradient_boosting@0.2"
     }
   ],
   "accepted": [
@@ -126,8 +126,8 @@
   "commands": [
     {
       "schema_version": "2.0",
-      "command_id": "d2f56171-c665-4107-a463-159c892cf41c",
-      "plan_id": "b2bef2d0-78b9-49fc-856e-95870c79dbf3",
+      "command_id": "ca071e99-6c85-4e1f-b007-c5973c119ef0",
+      "plan_id": "d45054b3-c2be-4673-a8ea-4935040ceec2",
       "issued_at": "2026-11-13T22:55:20+09:00",
       "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
       "based_on_revision": 117,
@@ -146,8 +146,8 @@
     },
     {
       "schema_version": "2.0",
-      "command_id": "4876e87e-c09e-4f8d-b3aa-27e7c54fc54b",
-      "plan_id": "b2bef2d0-78b9-49fc-856e-95870c79dbf3",
+      "command_id": "9235ab51-c7ff-4b36-94ce-bc6b8ce6b15e",
+      "plan_id": "d45054b3-c2be-4673-a8ea-4935040ceec2",
       "issued_at": "2026-11-13T22:55:20+09:00",
       "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
       "based_on_revision": 117,
@@ -163,8 +163,8 @@
     },
     {
       "schema_version": "2.0",
-      "command_id": "f243c151-a685-4208-ac94-796fdb8f143c",
-      "plan_id": "b2bef2d0-78b9-49fc-856e-95870c79dbf3",
+      "command_id": "f148b086-0041-45cf-b97f-508e66d80660",
+      "plan_id": "d45054b3-c2be-4673-a8ea-4935040ceec2",
       "issued_at": "2026-11-13T22:55:20+09:00",
       "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
       "based_on_revision": 117,

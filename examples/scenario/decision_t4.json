@@ -1,5 +1,5 @@
 {
-  "plan_id": "77adad98-d26e-454f-aed1-2973bb1367bc",
+  "plan_id": "9357736c-8163-4200-96fc-71feb37465eb",
   "world_session_id": "592066b1-2467-47d3-a48a-f27b2e567fe7",
   "world_revision": 114,
   "decided_at": "2026-11-13T21:40:00+09:00",
@@ -26,11 +26,11 @@
       "keeps": [],
       "questions": [],
       "scores": {
-        "urgency:room2": 0.081,
-        "urgency:room1": 0.406
+        "urgency:room2": 0.2,
+        "urgency:room1": 0.735
       },
       "reasons": [],
-      "model": "hgb@0.1"
+      "model": "poly2_linear@0.2"
     },
     {
       "agent": "noise",
@@ -49,11 +49,11 @@
       "keeps": [],
       "questions": [],
       "scores": {
-        "disturb:washer_01:room1": 0.84,
-        "disturb:washer_01:living": 0.151
+        "disturb:washer_01:room1": 0.793,
+        "disturb:washer_01:living": 0.163
       },
       "reasons": [],
-      "model": "logreg@0.1"
+      "model": "mlp@0.2"
     },
     {
       "agent": "temperature",
@@ -68,7 +68,7 @@
         "target:ac_living": 26.0
       },
       "reasons": [],
-      "model": "ridge@0.1"
+      "model": "linear_elasticnet@0.2"
     },
     {
       "agent": "lighting",
@@ -80,7 +80,7 @@
       "questions": [],
       "scores": {},
       "reasons": [],
-      "model": "logreg@0.1"
+      "model": "hist_gradient_boosting@0.2"
     }
   ],
   "accepted": [],
