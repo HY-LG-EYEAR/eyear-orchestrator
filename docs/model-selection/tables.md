@@ -26,13 +26,11 @@
 | extra_trees | candidate | 0.0660 ± 0.0048 | 0.0624 | 0.0711 | 0.0087 | 0.0820 / 0.0952 | 0.7885 / 0.7614 | 3.21 | 7.499 | 4.995 | 4.548 | 7.189 | 20.50 | 6.75 |
 | hist_gradient_boosting | candidate | 0.0660 ± 0.0048 | 0.0628 | 0.0708 | 0.0081 | 0.0824 / 0.0949 | 0.7866 / 0.7627 | 2.28 | 0.301 | 2.843 | 2.664 | 5.262 | 4.42 | 4.77 |
 | mlp | candidate | 0.0661 ± 0.0049 | 0.0632 | 0.0715 | 0.0083 | 0.0830 / 0.0957 | 0.7830 / 0.7585 | 64.40 | 0.067 | 0.168 | 0.145 | 0.311 | 1.98 | 3.35 |
-| v0.1_hgb_deployed | previous_v0.1 | 0.0659 ± 0.0050 | 0.0635 | 0.0706 | 0.0070 | 0.0836 / 0.0944 | 0.7800 / 0.7651 | 1.61 | 0.169 | 2.139 | 1.854 | 4.256 | 3.84 | 2.08 |
-| v0.1_ridge | previous_v0.1 | 0.0694 ± 0.0048 | 0.0677 | 0.0759 | 0.0082 | 0.0894 / 0.1013 | 0.7484 / 0.7296 | 0.06 | 0.001 | 0.166 | 0.127 | 0.315 | 0.35 | 3.16 |
 
 Orderings (for reference):
-- By CV score: poly2_linear (0.0658) < v0.1_hgb_deployed (0.0659) < extra_trees (0.0660) < hist_gradient_boosting (0.0660) < mlp (0.0661) < random_forest (0.0664) < decision_tree (0.0670) < linear_elasticnet (0.0678) < linear (0.0678) < linear_l2 (0.0678) < v0.1_ridge (0.0694)
-- By test score: v0.1_hgb_deployed (0.0706) < hist_gradient_boosting (0.0708) < poly2_linear (0.0709) < extra_trees (0.0711) < random_forest (0.0715) < mlp (0.0715) < decision_tree (0.0723) < linear_elasticnet (0.0730) < linear (0.0730) < linear_l2 (0.0730) < v0.1_ridge (0.0759)
-- By file size: v0.1_ridge (0.001 MB) < linear_l2 (0.001 MB) < linear_elasticnet (0.001 MB) < linear (0.001 MB) < poly2_linear (0.003 MB) < mlp (0.067 MB) < decision_tree (0.085 MB) < v0.1_hgb_deployed (0.169 MB) < hist_gradient_boosting (0.301 MB) < extra_trees (7.499 MB) < random_forest (7.570 MB)
+- By CV score: poly2_linear (0.0658) < extra_trees (0.0660) < hist_gradient_boosting (0.0660) < mlp (0.0661) < random_forest (0.0664) < decision_tree (0.0670) < linear_elasticnet (0.0678) < linear (0.0678) < linear_l2 (0.0678)
+- By test score: hist_gradient_boosting (0.0708) < poly2_linear (0.0709) < extra_trees (0.0711) < random_forest (0.0715) < mlp (0.0715) < decision_tree (0.0723) < linear_elasticnet (0.0730) < linear (0.0730) < linear_l2 (0.0730)
+- By file size: linear_l2 (0.001 MB) < linear_elasticnet (0.001 MB) < linear (0.001 MB) < poly2_linear (0.003 MB) < mlp (0.067 MB) < decision_tree (0.085 MB) < hist_gradient_boosting (0.301 MB) < extra_trees (7.499 MB) < random_forest (7.570 MB)
 
 ## noise (classification)
 
@@ -54,15 +52,13 @@ Orderings (for reference):
 | extra_trees | candidate | 0.4874 ± 0.0072 | 0.4667 | 0.4862 | 0.0195 | 0.8523 / 0.8356 | 0.7704 / 0.7663 | 0.1546 / 0.1591 | 0.79 | 4.126 | 9.795 | 9.744 | 11.898 | 30.51 | 13.21 |
 | hist_gradient_boosting | candidate | 0.5021 ± 0.0113 | 0.4618 | 0.4937 | 0.0319 | 0.8557 / 0.8270 | 0.7705 / 0.7646 | 0.1524 / 0.1627 | 1.21 | 0.248 | 2.866 | 2.592 | 5.232 | 5.93 | 5.81 |
 | mlp ✅ | candidate | 0.4854 ± 0.0070 | 0.4746 | 0.4833 | 0.0087 | 0.8450 / 0.8361 | 0.7646 / 0.7681 | 0.1572 / 0.1588 | 11.92 | 0.074 | 0.179 | 0.148 | 0.362 | 1.29 | 3.65 |
-| v0.1_logreg_deployed | previous_v0.1 | 0.4992 ± 0.0036 | 0.4950 | 0.4928 | -0.0022 | 0.8281 / 0.8262 | 0.7517 / 0.7554 | 0.1657 / 0.1629 | 0.13 | 0.001 | 0.163 | 0.146 | 0.309 | 0.36 | 3.03 |
-| v0.1_hgb | previous_v0.1 | 0.5027 ± 0.0107 | 0.4631 | 0.4925 | 0.0294 | 0.8545 / 0.8281 | 0.7702 / 0.7579 | 0.1529 / 0.1625 | 1.09 | 0.199 | 2.644 | 2.144 | 5.115 | 4.18 | 2.60 |
 | ref_lda | reference_clf_only | 0.5047 ± 0.0031 | 0.4997 | 0.4856 | -0.0142 | 0.8274 / 0.8256 | 0.7491 / 0.7540 | 0.1670 / 0.1605 | 0.15 | 0.002 | 0.201 | 0.159 | 0.440 | 0.33 | 3.50 |
 | ref_gaussian_nb | reference_clf_only | 0.8808 ± 0.0433 | 0.8679 | 0.8106 | -0.0573 | 0.7992 / 0.7957 | 0.7185 / 0.7554 | 0.2169 / 0.1896 | 0.11 | 0.002 | 0.330 | 0.264 | 0.732 | 0.83 | 3.91 |
 
 Orderings (for reference):
-- By CV score: mlp (0.4854) < extra_trees (0.4874) < poly2_linear (0.4892) < random_forest (0.4941) < v0.1_logreg_deployed (0.4992) < linear_l2 (0.4992) < linear (0.4992) < linear_elasticnet (0.4992) < hist_gradient_boosting (0.5021) < v0.1_hgb (0.5027) < ref_lda (0.5047) < decision_tree (0.5589) < ref_gaussian_nb (0.8808)
-- By test score: mlp (0.4833) < poly2_linear (0.4842) < ref_lda (0.4856) < extra_trees (0.4862) < random_forest (0.4894) < v0.1_hgb (0.4925) < v0.1_logreg_deployed (0.4928) < linear_elasticnet (0.4928) < linear_l2 (0.4928) < linear (0.4928) < hist_gradient_boosting (0.4937) < decision_tree (0.5315) < ref_gaussian_nb (0.8106)
-- By file size: v0.1_logreg_deployed (0.001 MB) < linear (0.001 MB) < linear_l2 (0.001 MB) < linear_elasticnet (0.001 MB) < ref_gaussian_nb (0.002 MB) < ref_lda (0.002 MB) < poly2_linear (0.004 MB) < decision_tree (0.045 MB) < mlp (0.074 MB) < v0.1_hgb (0.199 MB) < hist_gradient_boosting (0.248 MB) < random_forest (3.747 MB) < extra_trees (4.126 MB)
+- By CV score: mlp (0.4854) < extra_trees (0.4874) < poly2_linear (0.4892) < random_forest (0.4941) < linear_l2 (0.4992) < linear (0.4992) < linear_elasticnet (0.4992) < hist_gradient_boosting (0.5021) < ref_lda (0.5047) < decision_tree (0.5589) < ref_gaussian_nb (0.8808)
+- By test score: mlp (0.4833) < poly2_linear (0.4842) < ref_lda (0.4856) < extra_trees (0.4862) < random_forest (0.4894) < linear_elasticnet (0.4928) < linear_l2 (0.4928) < linear (0.4928) < hist_gradient_boosting (0.4937) < decision_tree (0.5315) < ref_gaussian_nb (0.8106)
+- By file size: linear (0.001 MB) < linear_l2 (0.001 MB) < linear_elasticnet (0.001 MB) < ref_gaussian_nb (0.002 MB) < ref_lda (0.002 MB) < poly2_linear (0.004 MB) < decision_tree (0.045 MB) < mlp (0.074 MB) < hist_gradient_boosting (0.248 MB) < random_forest (3.747 MB) < extra_trees (4.126 MB)
 
 ## temperature (regression)
 
@@ -84,13 +80,11 @@ Orderings (for reference):
 | extra_trees | candidate | 0.3702 ± 0.0552 | 0.3497 | 0.4121 | 0.0624 | 0.4452 / 0.5020 | 0.9729 / 0.9635 | 3.78 | 3.234 | 10.326 | 10.221 | 12.504 | 29.82 | 13.63 |
 | hist_gradient_boosting | candidate | 0.3715 ± 0.0568 | 0.3498 | 0.4124 | 0.0626 | 0.4453 / 0.5020 | 0.9729 / 0.9635 | 2.72 | 0.290 | 3.530 | 3.286 | 6.123 | 5.57 | 6.47 |
 | mlp | candidate | 0.3733 ± 0.0621 | 0.3583 | 0.3972 | 0.0389 | 0.4544 / 0.4871 | 0.9717 / 0.9656 | 19.28 | 0.064 | 0.129 | 0.107 | 0.246 | 1.35 | 3.21 |
-| v0.1_ridge_deployed | previous_v0.1 | 0.3682 ± 0.0591 | 0.3583 | 0.3969 | 0.0386 | 0.4545 / 0.4868 | 0.9717 / 0.9657 | 0.05 | 0.001 | 0.168 | 0.130 | 0.395 | 0.32 | 3.25 |
-| v0.1_hgb | previous_v0.1 | 0.3715 ± 0.0569 | 0.3498 | 0.4122 | 0.0625 | 0.4452 / 0.5019 | 0.9729 / 0.9635 | 3.48 | 0.286 | 5.093 | 4.213 | 8.866 | 5.67 | 4.30 |
 
 Orderings (for reference):
-- By CV score: linear_elasticnet (0.3681) < linear_l2 (0.3682) < v0.1_ridge_deployed (0.3682) < linear (0.3682) < poly2_linear (0.3686) < extra_trees (0.3702) < v0.1_hgb (0.3715) < hist_gradient_boosting (0.3715) < random_forest (0.3726) < mlp (0.3733) < decision_tree (0.3734)
-- By test score: linear_elasticnet (0.3968) < linear_l2 (0.3969) < v0.1_ridge_deployed (0.3969) < linear (0.3969) < poly2_linear (0.3970) < mlp (0.3972) < extra_trees (0.4121) < v0.1_hgb (0.4122) < hist_gradient_boosting (0.4124) < random_forest (0.4156) < decision_tree (0.4162)
-- By file size: v0.1_ridge_deployed (0.001 MB) < linear_l2 (0.001 MB) < linear (0.001 MB) < linear_elasticnet (0.001 MB) < poly2_linear (0.002 MB) < mlp (0.064 MB) < decision_tree (0.091 MB) < v0.1_hgb (0.286 MB) < hist_gradient_boosting (0.290 MB) < extra_trees (3.234 MB) < random_forest (8.078 MB)
+- By CV score: linear_elasticnet (0.3681) < linear_l2 (0.3682) < linear (0.3682) < poly2_linear (0.3686) < extra_trees (0.3702) < hist_gradient_boosting (0.3715) < random_forest (0.3726) < mlp (0.3733) < decision_tree (0.3734)
+- By test score: linear_elasticnet (0.3968) < linear_l2 (0.3969) < linear (0.3969) < poly2_linear (0.3970) < mlp (0.3972) < extra_trees (0.4121) < hist_gradient_boosting (0.4124) < random_forest (0.4156) < decision_tree (0.4162)
+- By file size: linear_l2 (0.001 MB) < linear (0.001 MB) < linear_elasticnet (0.001 MB) < poly2_linear (0.002 MB) < mlp (0.064 MB) < decision_tree (0.091 MB) < hist_gradient_boosting (0.290 MB) < extra_trees (3.234 MB) < random_forest (8.078 MB)
 
 ## lighting (classification)
 
@@ -112,12 +106,10 @@ Orderings (for reference):
 | extra_trees | candidate | 0.2301 ± 0.0087 | 0.2229 | 0.2510 | 0.0281 | 0.8588 / 0.8343 | 0.9184 / 0.9075 | 0.0627 / 0.0710 | 0.55 | 2.090 | 9.349 | 9.368 | 10.979 | 26.16 | 13.06 |
 | hist_gradient_boosting ✅ | candidate | 0.2289 ± 0.0091 | 0.2234 | 0.2493 | 0.0259 | 0.8568 / 0.8376 | 0.9182 / 0.9079 | 0.0629 / 0.0705 | 0.65 | 0.114 | 1.342 | 1.213 | 2.339 | 2.66 | 4.79 |
 | mlp | candidate | 0.2317 ± 0.0076 | 0.2311 | 0.2547 | 0.0236 | 0.8385 / 0.8308 | 0.9182 / 0.9079 | 0.0643 / 0.0717 | 3.23 | 0.067 | 0.198 | 0.154 | 0.463 | 2.51 | 3.34 |
-| v0.1_logreg_deployed | previous_v0.1 | 0.2370 ± 0.0086 | 0.2367 | 0.2581 | 0.0214 | 0.8259 / 0.8214 | 0.9169 / 0.9065 | 0.0656 / 0.0729 | 0.13 | 0.001 | 0.278 | 0.198 | 0.741 | 0.27 | 3.38 |
-| v0.1_hgb | previous_v0.1 | 0.2289 ± 0.0092 | 0.2235 | 0.2491 | 0.0256 | 0.8565 / 0.8381 | 0.9182 / 0.9079 | 0.0629 / 0.0705 | 0.54 | 0.108 | 1.520 | 1.146 | 3.544 | 4.74 | 2.07 |
 | ref_lda | reference_clf_only | 0.2615 ± 0.0143 | 0.2611 | 0.2921 | 0.0310 | 0.8249 / 0.8189 | 0.9169 / 0.9065 | 0.0679 / 0.0762 | 0.09 | 0.002 | 0.290 | 0.183 | 0.746 | 0.30 | 3.46 |
 | ref_gaussian_nb | reference_clf_only | 0.9474 ± 0.0451 | 0.9473 | 1.0741 | 0.1268 | 0.7793 / 0.7667 | 0.9182 / 0.9079 | 0.0818 / 0.0921 | 0.06 | 0.001 | 0.337 | 0.265 | 0.685 | 0.81 | 3.59 |
 
 Orderings (for reference):
-- By CV score: hist_gradient_boosting (0.2289) < v0.1_hgb (0.2289) < poly2_linear (0.2299) < extra_trees (0.2301) < random_forest (0.2310) < mlp (0.2317) < linear (0.2367) < linear_elasticnet (0.2367) < linear_l2 (0.2367) < v0.1_logreg_deployed (0.2370) < decision_tree (0.2503) < ref_lda (0.2615) < ref_gaussian_nb (0.9474)
-- By test score: v0.1_hgb (0.2491) < hist_gradient_boosting (0.2493) < poly2_linear (0.2503) < extra_trees (0.2510) < random_forest (0.2526) < mlp (0.2547) < linear (0.2580) < linear_elasticnet (0.2580) < linear_l2 (0.2580) < v0.1_logreg_deployed (0.2581) < decision_tree (0.2675) < ref_lda (0.2921) < ref_gaussian_nb (1.0741)
-- By file size: v0.1_logreg_deployed (0.001 MB) < linear (0.001 MB) < linear_l2 (0.001 MB) < linear_elasticnet (0.001 MB) < ref_gaussian_nb (0.001 MB) < ref_lda (0.002 MB) < poly2_linear (0.003 MB) < decision_tree (0.023 MB) < mlp (0.067 MB) < v0.1_hgb (0.108 MB) < hist_gradient_boosting (0.114 MB) < random_forest (1.966 MB) < extra_trees (2.090 MB)
+- By CV score: hist_gradient_boosting (0.2289) < poly2_linear (0.2299) < extra_trees (0.2301) < random_forest (0.2310) < mlp (0.2317) < linear (0.2367) < linear_elasticnet (0.2367) < linear_l2 (0.2367) < decision_tree (0.2503) < ref_lda (0.2615) < ref_gaussian_nb (0.9474)
+- By test score: hist_gradient_boosting (0.2493) < poly2_linear (0.2503) < extra_trees (0.2510) < random_forest (0.2526) < mlp (0.2547) < linear (0.2580) < linear_elasticnet (0.2580) < linear_l2 (0.2580) < decision_tree (0.2675) < ref_lda (0.2921) < ref_gaussian_nb (1.0741)
+- By file size: linear (0.001 MB) < linear_l2 (0.001 MB) < linear_elasticnet (0.001 MB) < ref_gaussian_nb (0.001 MB) < ref_lda (0.002 MB) < poly2_linear (0.003 MB) < decision_tree (0.023 MB) < mlp (0.067 MB) < hist_gradient_boosting (0.114 MB) < random_forest (1.966 MB) < extra_trees (2.090 MB)

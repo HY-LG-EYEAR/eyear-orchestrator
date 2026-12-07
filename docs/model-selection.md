@@ -47,7 +47,6 @@ Every candidate uses the same preprocessing, fitted on training rows only: `Simp
 **Also measured, for comparison only (not eligible for selection):**
 
 - `rule_baseline`: the hand-written rule each agent falls back to when no model file is present ([`orchestrator/agents.py`](../orchestrator/agents.py)). It is not trained, so it has no cross-validation score.
-- `previous_v0.1`: the configurations of the previous model version, without the common preprocessing (`*_deployed` marks the model that version shipped). Cleaning: `HistGradientBoostingRegressor` with monotonic constraints on the first two features (deployed) and constant-imputed `Ridge`. Noise and lighting: constant-imputed `LogisticRegression` (deployed) and `HistGradientBoostingClassifier`. Temperature: constant-imputed `Ridge` (deployed) and `HistGradientBoostingRegressor`.
 - `reference_clf_only` (classification agents only): `LinearDiscriminantAnalysis`, `GaussianNB`. They have no regression form, so they are not part of the common nine.
 
 No candidate was dropped because of file size, training time or prediction time; every candidate was trained and measured to the end.
@@ -68,7 +67,7 @@ Environment of this run: Python 3.13.1, scikit-learn 1.9.1, numpy 2.5.5, joblib 
 
 ## 4. Selection rule
 
-For each agent, the shipped model is **the candidate among the nine model families with the lowest mean cross-validation score** on the primary metric. The test households play no part in the choice; their scores are reported afterwards. The rule baseline and the previous configurations are shown so the gain can be read directly.
+For each agent, the shipped model is **the candidate among the nine model families with the lowest mean cross-validation score** on the primary metric. The test households play no part in the choice; their scores are reported afterwards. The rule baseline is shown so the gain can be read directly.
 
 ## 5. Results
 
@@ -88,8 +87,6 @@ For each agent, the shipped model is **the candidate among the nine model famili
 | extra_trees | candidate | 0.0660 ± 0.0048 | 0.0624 | 0.0711 | +0.0087 | 0.761 | 3.2 | 7,498.7 | 5.00 |
 | hist_gradient_boosting | candidate | 0.0660 ± 0.0048 | 0.0628 | 0.0708 | +0.0081 | 0.763 | 2.3 | 300.7 | 2.84 |
 | mlp | candidate | 0.0661 ± 0.0049 | 0.0632 | 0.0715 | +0.0083 | 0.758 | 64.4 | 66.6 | 0.17 |
-| v0.1_hgb_deployed | previous_v0.1 | 0.0659 ± 0.0050 | 0.0635 | 0.0706 | +0.0070 | 0.765 | 1.6 | 169.5 | 2.14 |
-| v0.1_ridge | previous_v0.1 | 0.0694 ± 0.0048 | 0.0677 | 0.0759 | +0.0082 | 0.730 | 0.1 | 0.8 | 0.17 |
 
 ### Noise (classification, log loss)
 
@@ -105,8 +102,6 @@ For each agent, the shipped model is **the candidate among the nine model famili
 | extra_trees | candidate | 0.4874 ± 0.0072 | 0.4667 | 0.4862 | +0.0195 | 0.836 | 0.766 | 0.8 | 4,126.1 | 9.80 |
 | hist_gradient_boosting | candidate | 0.5021 ± 0.0113 | 0.4618 | 0.4937 | +0.0319 | 0.827 | 0.765 | 1.2 | 247.7 | 2.87 |
 | **mlp** ✅ | candidate | **0.4854 ± 0.0070** | 0.4746 | 0.4833 | +0.0087 | 0.836 | 0.768 | 11.9 | 73.5 | 0.18 |
-| v0.1_logreg_deployed | previous_v0.1 | 0.4992 ± 0.0036 | 0.4950 | 0.4928 | -0.0022 | 0.826 | 0.755 | 0.1 | 1.0 | 0.16 |
-| v0.1_hgb | previous_v0.1 | 0.5027 ± 0.0107 | 0.4631 | 0.4925 | +0.0294 | 0.828 | 0.758 | 1.1 | 199.1 | 2.64 |
 | ref_lda | reference_clf_only | 0.5047 ± 0.0031 | 0.4997 | 0.4856 | -0.0142 | 0.826 | 0.754 | 0.1 | 1.8 | 0.20 |
 | ref_gaussian_nb | reference_clf_only | 0.8808 ± 0.0433 | 0.8679 | 0.8106 | -0.0573 | 0.796 | 0.755 | 0.1 | 1.6 | 0.33 |
 
@@ -124,8 +119,6 @@ For each agent, the shipped model is **the candidate among the nine model famili
 | extra_trees | candidate | 0.3702 ± 0.0552 | 0.3497 | 0.4121 | +0.0624 | 0.964 | 3.8 | 3,233.8 | 10.33 |
 | hist_gradient_boosting | candidate | 0.3715 ± 0.0568 | 0.3498 | 0.4124 | +0.0626 | 0.964 | 2.7 | 290.0 | 3.53 |
 | mlp | candidate | 0.3733 ± 0.0621 | 0.3583 | 0.3972 | +0.0389 | 0.966 | 19.3 | 64.2 | 0.13 |
-| v0.1_ridge_deployed | previous_v0.1 | 0.3682 ± 0.0591 | 0.3583 | 0.3969 | +0.0386 | 0.966 | 0.0 | 0.8 | 0.17 |
-| v0.1_hgb | previous_v0.1 | 0.3715 ± 0.0569 | 0.3498 | 0.4122 | +0.0625 | 0.964 | 3.5 | 286.4 | 5.09 |
 
 ### Lighting (classification, log loss)
 
@@ -141,33 +134,31 @@ For each agent, the shipped model is **the candidate among the nine model famili
 | extra_trees | candidate | 0.2301 ± 0.0087 | 0.2229 | 0.2510 | +0.0281 | 0.834 | 0.908 | 0.5 | 2,090.1 | 9.35 |
 | **hist_gradient_boosting** ✅ | candidate | **0.2289 ± 0.0091** | 0.2234 | 0.2493 | +0.0259 | 0.838 | 0.908 | 0.7 | 113.9 | 1.34 |
 | mlp | candidate | 0.2317 ± 0.0076 | 0.2311 | 0.2547 | +0.0236 | 0.831 | 0.908 | 3.2 | 67.3 | 0.20 |
-| v0.1_logreg_deployed | previous_v0.1 | 0.2370 ± 0.0086 | 0.2367 | 0.2581 | +0.0214 | 0.821 | 0.906 | 0.1 | 0.9 | 0.28 |
-| v0.1_hgb | previous_v0.1 | 0.2289 ± 0.0092 | 0.2235 | 0.2491 | +0.0256 | 0.838 | 0.908 | 0.5 | 108.5 | 1.52 |
 | ref_lda | reference_clf_only | 0.2615 ± 0.0143 | 0.2611 | 0.2921 | +0.0310 | 0.819 | 0.906 | 0.1 | 1.6 | 0.29 |
 | ref_gaussian_nb | reference_clf_only | 0.9474 ± 0.0451 | 0.9473 | 1.0741 | +0.1268 | 0.767 | 0.908 | 0.1 | 1.4 | 0.34 |
 
 ## 6. Choice per agent
 
-| Agent | Shipped model | CV | Test | Rule baseline (test) | Previous shipped model (test) |
-|---|---|---|---|---|---|
-| Cleaning | `poly2_linear` | MAE 0.0658 ± 0.0051 | MAE 0.0709 | MAE 0.3025 | HistGradientBoosting, MAE 0.0706 |
-| Noise | `mlp` | log loss 0.4854 ± 0.0070 | log loss 0.4833 | log loss 0.5419 | LogisticRegression, log loss 0.4928 |
-| Temperature | `linear_elasticnet` | MAE 0.3681 ± 0.0590 | MAE 0.3968 | MAE 0.7003 | Ridge, MAE 0.3969 |
-| Lighting | `hist_gradient_boosting` | log loss 0.2289 ± 0.0091 | log loss 0.2493 | log loss 0.5200 | LogisticRegression, log loss 0.2581 |
+| Agent | Shipped model | CV | Test | Rule baseline (test) |
+|---|---|---|---|---|
+| Cleaning | `poly2_linear` | MAE 0.0658 ± 0.0051 | MAE 0.0709 | MAE 0.3025 |
+| Noise | `mlp` | log loss 0.4854 ± 0.0070 | log loss 0.4833 | log loss 0.5419 |
+| Temperature | `linear_elasticnet` | MAE 0.3681 ± 0.0590 | MAE 0.3968 | MAE 0.7003 |
+| Lighting | `hist_gradient_boosting` | log loss 0.2289 ± 0.0091 | log loss 0.2493 | log loss 0.5200 |
 
-**Cleaning — `poly2_linear`.** Lowest CV MAE (0.0658). Extra trees, histogram gradient boosting and the MLP follow within 0.0003, well inside one fold standard deviation (≈ 0.005), so the models are close; the polynomial model is also one of the smallest (3.3 KB) and fastest. Plain linear models are clearly worse (0.0678), which shows that interactions between the features matter. Every model reduces the rule's test MAE by about 4×.
+**Cleaning — `poly2_linear`.** Lowest CV MAE (0.0658). Extra trees, histogram gradient boosting and the MLP follow within 0.0003, well inside one fold standard deviation (≈ 0.005), so the models are close; the polynomial model is also one of the smallest (3.3 KB) and fastest. Plain linear models have a slightly higher mean (0.0678); adding degree-2 terms modestly reduced the mean CV MAE. Every model reduces the rule's test MAE by about 4×.
 
-**Noise — `mlp`.** Lowest CV log loss (0.4854), followed by extra trees (0.4874) and `poly2_linear` (0.4892). Its train–test gap is small (+0.009), while the single decision tree overfits strongly (gap +0.078) and histogram gradient boosting does worse than the linear models in CV. Compared with the previous logistic regression, test log loss improves from 0.4928 to 0.4833 and AUC from 0.826 to 0.836. The noise agent proposes low-noise mode at p ≥ 0.5.
+**Noise — `mlp`.** Lowest CV log loss (0.4854), followed by extra trees (0.4874) and `poly2_linear` (0.4892). Its train–test gap is small (+0.009), while the single decision tree overfits strongly (gap +0.078) and histogram gradient boosting does worse than the linear models in CV. The noise agent proposes low-noise mode at p ≥ 0.5.
 
 **Temperature — `linear_elasticnet`.** All four linear-family models are tied (CV MAE 0.3681–0.3686, test 0.3968–0.3970, R² 0.966); ElasticNet has the lowest CV mean by a margin far below the fold standard deviation (0.059), and it is chosen by the same rule as the other agents. The tree-based models fit the training rows better but generalize worse (train–test gap ≈ +0.06 vs +0.039 for the linear models), which is consistent with a label that is close to linear in the features. The temperature agent picks the set temperature that minimizes the sum of squared predicted sensations, and a linear model keeps that search smooth.
 
-**Lighting — `hist_gradient_boosting`.** Lowest CV log loss (0.2289), with `poly2_linear` (0.2299) and extra trees (0.2301) close behind. Accuracy is not informative here: 88.7 % of test rows are positive, and every model's accuracy is 0.906–0.908; log loss and AUC (0.838, the highest) separate the models. The lighting agent asks the sleep question at p ≥ 0.3, so calibrated probabilities matter. The previous configuration's gradient-boosting variant (`v0.1_hgb`) scores the same; the shipped model adds the common preprocessing so that all four agents share one pipeline format.
+**Lighting — `hist_gradient_boosting`.** Lowest CV log loss (0.2289), with `poly2_linear` (0.2299) and extra trees (0.2301) close behind. Accuracy is not informative here: 88.7 % of test rows are positive, and every model's accuracy is 0.906–0.908; log loss and AUC (0.838, the highest) separate the models. The lighting agent asks the sleep question at p ≥ 0.3, so calibrated probabilities matter.
 
 ## 7. Shipped models
 
-[`dataset/train.py`](../dataset/train.py) fits exactly these four configurations on the 24 training households and saves them as `models/<agent>.joblib` (keys `model`, `kind`, `version`, `features`; version `0.2`). Their predictions are identical to the corresponding candidates above. [`models/model_card.json`](../models/model_card.json) records, for each shipped model, its CV folds, train and test metrics, the rule baseline's test metrics, fit time, file size and single-row prediction time.
+[`dataset/train.py`](../dataset/train.py) fits exactly these four configurations on the 24 training households and saves them as `models/<agent>.joblib` (keys `model`, `kind`, `version`, `features`). Their predictions are identical to the corresponding candidates above. [`models/model_card.json`](../models/model_card.json) records, for each shipped model, its CV folds, train and test metrics, the rule baseline's test metrics, fit time, file size and single-row prediction time.
 
-At run time ([`orchestrator/agents.py`](../orchestrator/agents.py)) a model is used only if its saved feature list matches the agent's current feature order; otherwise the agent falls back to its rule. With the new models the demo scenario (t0–t7) produces the same device commands, speech and questions as before; only the agents' scores and model names in the decision records change.
+At run time ([`orchestrator/agents.py`](../orchestrator/agents.py)) a model is used only if its saved feature list matches the agent's current feature order; otherwise the agent falls back to its rule. With these models the demo scenario (t0–t7) produces the expected device commands, speech and questions.
 
 ## 8. Limitations
 

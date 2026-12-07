@@ -7,7 +7,7 @@
 1. dataset.simulate로 데이터 생성 (train.py와 같은 seed·크기 → 같은 데이터, SHA-256 지문으로 확인 가능).
 2. 가구 단위 분할: 앞 75% 학습, 뒤 25% 테스트. 테스트 가구는 성능 보고에만 쓴다.
 3. 후보: 공통 9개 계열(회귀 과제는 회귀판, 분류 과제는 분류판) + 규칙 baseline
-   + 이전 버전(v0.1) 설정 + 분류 전용 참고 후보(LDA, GaussianNB).
+   + 분류 전용 참고 후보(LDA, GaussianNB).
 4. 학습 가구 안에서 가구 단위 4겹 교차검증(GroupKFold) → 검증 점수(평균, 표준편차, 겹별 값).
 5. 학습 가구 전체로 다시 학습 → 학습 시간, 학습·테스트 점수, 파일 크기, 예측 시간.
 6. 탈락 없음: 크기·시간 제한 없이 모든 후보를 끝까지 측정해 기록한다. 선택 근거는 docs/model-selection.md.
@@ -35,7 +35,6 @@ from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.ensemble import (ExtraTreesClassifier, ExtraTreesRegressor, HistGradientBoostingClassifier,
                               HistGradientBoostingRegressor, RandomForestClassifier, RandomForestRegressor)
 from sklearn.exceptions import ConvergenceWarning
-from sklearn.impute import SimpleImputer
 from sklearn.linear_model import ElasticNet, LinearRegression, LogisticRegression, Ridge
 from sklearn.model_selection import GroupKFold
 from sklearn.naive_bayes import GaussianNB
@@ -92,27 +91,6 @@ def clf_only_reference() -> dict:
     """분류 전용 참고 후보: 회귀판이 없어 공통 후보가 아니므로 기록만 한다."""
     return {"ref_lda": lambda: make_pipeline(*prep(), LinearDiscriminantAnalysis()),
             "ref_gaussian_nb": lambda: make_pipeline(*prep(), GaussianNB())}
-
-
-def previous_v01(agent: str) -> dict:
-    """이전 버전(v0.1) train.py의 후보 설정 그대로. *_deployed가 v0.1에서 배포됐던 모델."""
-    hgb = dict(max_iter=200, learning_rate=0.05, random_state=0)
-    logreg = lambda: make_pipeline(SimpleImputer(strategy="constant", fill_value=0.0),
-                                   LogisticRegression(C=1.0, max_iter=2000))
-    return {
-        "cleaning": {
-            "v0.1_hgb_deployed": lambda: HistGradientBoostingRegressor(
-                **hgb, monotonic_cst=[1, 1] + [0] * (len(F.CLEAN_FEATURES) - 2)),
-            "v0.1_ridge": lambda: make_pipeline(SimpleImputer(strategy="constant", fill_value=24.0), Ridge(alpha=1.0)),
-        },
-        "noise": {"v0.1_logreg_deployed": logreg, "v0.1_hgb": lambda: HistGradientBoostingClassifier(**hgb)},
-        "temperature": {
-            "v0.1_ridge_deployed": lambda: make_pipeline(SimpleImputer(strategy="constant", fill_value=0.0),
-                                                         Ridge(alpha=1.0)),
-            "v0.1_hgb": lambda: HistGradientBoostingRegressor(**hgb),
-        },
-        "lighting": {"v0.1_logreg_deployed": logreg, "v0.1_hgb": lambda: HistGradientBoostingClassifier(**hgb)},
-    }[agent]
 
 
 def metrics(y, pred, is_clf):
@@ -291,7 +269,7 @@ def main() -> None:
         rec["gap_test_minus_train_" + key] = rec["test"][key] - rec["train"][key]
         log(f"  {'rule_baseline':24s} train {rec['train'][key]:.4f}  test {rec['test'][key]:.4f}")
         recs = [rec]
-        groups_list = [("candidate", candidates(is_clf)), ("previous_v0.1", previous_v01(agent))]
+        groups_list = [("candidate", candidates(is_clf))]
         if is_clf:
             groups_list.append(("reference_clf_only", clf_only_reference()))
         for kind, cands in groups_list:
